@@ -62,4 +62,4 @@ Will give you the output:
 2018-04-25 13:04:54,686 [main      ] INFO  [-] block
 ```
 
-To get more info, see [[Usages]]
+To get more informaion, see [[Usage]]
