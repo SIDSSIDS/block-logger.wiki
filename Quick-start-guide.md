@@ -1,4 +1,8 @@
-To use Block-logger in your project you need to perform three simple steps
+To use Block-logger in your project you need to perform these simple steps
+* [Get the source code](#getting-source-code)
+* [Add a dependency](#adding-a-dependency)
+* [Choose an encoder](#choose-encoder)
+* [Enjoy](#enjoy)
 
 ### Getting source code
 Clone block-logger repository and install maven artifact to your local maven repository:
