@@ -64,35 +64,35 @@ try (LogBlock log = LogBlock.info(Main.class, "authenticate", "id=%s, user_name=
     log.error("unknown user: {}", username);   // org.slf4j.Logger method
 }
 ```
-**NOTE:** Unlike most implementations of `org.slf4j.Logger`, the `LogBlock` instance is **NOT** thread-safe. You should not share it between different threads.  
+**NOTE:** _Unlike most implementations of `org.slf4j.Logger`, the `LogBlock` instance is **NOT** thread-safe. You should not share it between different threads._  
 
 When the block is closing, it can print some additional information, so-called _report_.  
 There are several methods to specify _report_:
 * `reportSuccess*` methods.  
 These methods will use the log level of the block to print report.
 ```java
-try (LogBlock log = LogBlock.info(Main.class, "authenticate", "id=%s, user_name=%s", id, username)) {
-    // ...
-    log.reportSuccess("sessionId=%s", sessionId);
-}
+  try (LogBlock log = LogBlock.info(Main.class, "authenticate", "id=%s, user_name=%s", id, username)) {
+      // ...
+      log.reportSuccess("sessionId=%s", sessionId);
+  }
 ```
 Output:
 ```
-2018-04-25 16:46:46,051 [main      ] INFO  [+] authenticate (id=100, user_name=SIDSSIDS): Started...
-...
-2018-04-25 16:46:46,059 [main      ] INFO  [-] authenticate (PT-0.008S): Result - sessionId=c0ea7dc7-1103-4a56-941a-498c9ecd7599
+  2018-04-25 16:46:46,051 [main      ] INFO  [+] authenticate (id=100, user_name=SIDSSIDS): Started...
+  ...
+  2018-04-25 16:46:46,059 [main      ] INFO  [-] authenticate (PT-0.008S): Result - sessionId=c0ea7dc7-1103-4a56-941a-498c9ecd7599
 ```
 * `reportTrace*`, `reportDebug*`, `reportInfo*`, `reportWarning*`, `reportError*` methods.  
 These methods will use the specified log level to print report.
 ```java
-try (LogBlock log = LogBlock.info(Main.class, "authenticate", "id=%s, user_name=%s", id, username)) {
-    // ...
-    log.reportWarning("wrong password");
-}
+  try (LogBlock log = LogBlock.info(Main.class, "authenticate", "id=%s, user_name=%s", id, username)) {
+      // ...
+      log.reportWarning("wrong password");
+  }
 ```
 Output:
 ```
-2018-04-25 16:46:46,046 [main      ] INFO  [+] authenticate (id=100, user_name=SIDSSIDS): Started...
-...
-2018-04-25 16:46:46,050 [main      ] WARN  [-] authenticate (PT-0.01S): Result - wrong password
+  2018-04-25 16:46:46,046 [main      ] INFO  [+] authenticate (id=100, user_name=SIDSSIDS): Started...
+  ...
+  2018-04-25 16:46:46,050 [main      ] WARN  [-] authenticate (PT-0.01S): Result - wrong password
 ```
