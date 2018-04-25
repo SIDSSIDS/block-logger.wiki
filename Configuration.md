@@ -1,3 +1,10 @@
+Table of Contents
+-----------------
+* [Basic config](#basic-config)
+* [Encoder settings](#encoder-settings)
+* [Difference between encoders](#difference-between-encoders)
+
+
 LogBlock is based on [logback](https://logback.qos.ch/) package.  
 We will use `logback.xml` for configuration. But you can use any other way of configuring, supported by logback (see [Logback configuration](https://logback.qos.ch/manual/configuration.html))  
 ## Basic config
