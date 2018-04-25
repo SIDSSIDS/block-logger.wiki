@@ -1,3 +1,7 @@
+Table of Contents
+-----------------
+* [LogBlock description](#logblock-description)
+* [Simple case](#simple-case)
 ### LogBlock description
 LogBlock is a core class of block-logger package. It's used to create a log block.
 ```
