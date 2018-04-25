@@ -3,7 +3,7 @@ Table of Contents
 * [LogBlock description](#logblock-description)
   * [General](#general)
   * [Creatition](#creatition)
-* [Simple case](#simple-case)
+  * [Methods](#methods)
 ## LogBlock description
 ### General
 `LogBlock.class` is a core class of block-logger package. It's used to create a log block.
@@ -95,4 +95,39 @@ Output:
   2018-04-25 16:46:46,046 [main      ] INFO  [+] authenticate (id=100, user_name=SIDSSIDS): Started...
   ...
   2018-04-25 16:46:46,050 [main      ] WARN  [-] authenticate (PT-0.01S): Result - wrong password
+```
+### Handling exceptions
+Method `withException(Throwable ex)` can be used to report exception. For example:
+```java
+    private void getFileSize(String filename) {
+        try (LogBlock log = LogBlock.info(Main.class, "get file size", "filename=%s", filename)) {
+            try {
+                long size = Files.size(Paths.get(filename));
+                log.reportSuccess("size=%s", size);
+            } catch (IOException e) {
+                log.withException(e)                   // handle exception
+                   .reportError("Unable to get file size");
+            }
+        }
+    }
+
+    // ...
+
+    getFileSize("unknown_file");
+```
+Output:
+```
+2018-04-25 17:01:44,797 [main      ] INFO  [+] get file size (filename=unknown_file): Started...
+2018-04-25 17:01:44,811 [main      ] ERROR [-] get file size (PT-0.012S): Result - Unable to get file size; Exception: java.nio.file.NoSuchFileException: unknown_file
+java.nio.file.NoSuchFileException: unknown_file
+	at sun.nio.fs.UnixException.translateToIOException(UnixException.java:86)
+	at sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:102)
+	at sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:107)
+	at sun.nio.fs.UnixFileAttributeViews$Basic.readAttributes(UnixFileAttributeViews.java:55)
+	at sun.nio.fs.UnixFileSystemProvider.readAttributes(UnixFileSystemProvider.java:144)
+	at sun.nio.fs.LinuxFileSystemProvider.readAttributes(LinuxFileSystemProvider.java:99)
+	at java.nio.file.Files.readAttributes(Files.java:1737)
+	at java.nio.file.Files.size(Files.java:2332)
+	at com.github.sidssids.test.Main.getFileSize(Main.java:16)
+	at com.github.sidssids.test.Main.main(Main.java:26)
 ```
