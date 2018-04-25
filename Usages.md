@@ -4,6 +4,7 @@ Table of Contents
   * [General](#general)
   * [Creatition](#creatition)
   * [Methods](#methods)
+  * [Handling exceptions](#рandling-exceptions)
 ## LogBlock description
 ### General
 `LogBlock.class` is a core class of block-logger package. It's used to create a log block.
