@@ -49,3 +49,32 @@ Advantages:
 Disadvantages:
 * The timestamp of a start block message will be equal to the timestamp of the first message withing the block (for collapsed blocks, the timestamp is equal to the close block message timestamp).  
 This is done because of nature of collapsing. You should get a next message after the block starts to decide whether to print `collapsed block` or `opened block`.
+
+Let's see how it works. Consider the code below:
+```java
+        Logger logger = LoggerFactory.getLogger(Main.class);
+        logger.info("before block");
+        try (LogBlock log = LogBlock.info(Main.class, "block")) {
+            TimeUnit.SECONDS.sleep(1);
+            logger.info("after sleep");
+        }
+        logger.info("after block");
+```
+There is an empty block with 1 second delay inside. And two messages just before and right after the block open and closed.  
+If we use `BlockloggerPatternLayoutEncoder` encoder, we get the following output:
+```
+2018-04-25 20:21:34,854 [main      ] INFO  before block
+2018-04-25 20:21:34,854 [main      ] INFO  [+] block: Started...
+2018-04-25 20:21:35,854 [main      ] INFO      after sleep
+2018-04-25 20:21:35,854 [main      ] INFO  [-] block (PT-1.000S)
+2018-04-25 20:21:35,854 [main      ] INFO  after block
+```
+Look's ok. The start block message timestamp is equal to the real start of the block, but if we switch to `CollapsibleBlockloggerPatternLayoutEncoder` encode, the output become:
+```
+2018-04-25 20:19:58,160 [main      ] INFO  before block
+2018-04-25 20:19:59,160 [main      ] INFO  [+] block: Started...
+2018-04-25 20:19:59,160 [main      ] INFO      after sleep
+2018-04-25 20:19:59,160 [main      ] INFO  [-] block (PT-1.000S)
+2018-04-25 20:19:59,160 [main      ] INFO  after block
+```
+The timestamp of the start block message equal to the timestamp of the first message inside the block.
