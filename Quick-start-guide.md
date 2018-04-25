@@ -43,14 +43,17 @@ Now you can use `LogBlock` in you code in couple with standard 'org.slf4j.Logger
 public static void main(String[] args) {
     Logger logger = LoggerFactory.getLogger(Main.class);        // slf4 logger
 
+    logger.info("outside block");
+
     try (LogBlock log = LogBlock.info(Main.class, "block")) {   // start block
-        logger.info("some info");                               // use slf4 logger inside the block
+        logger.info("inside block");                            // use slf4 logger inside the block
     }                                                           // LogBlock is autoclosable
 }
 ```
 Will give you the output:
 ```
-2018-04-25 12:57:26,072 [main      ] INFO  [+] block: Started...
-2018-04-25 12:57:26,072 [main      ] INFO      some info
-2018-04-25 12:57:26,077 [main      ] INFO  [-] block
+2018-04-25 13:04:54,631 [main      ] INFO  outside block
+2018-04-25 13:04:54,682 [main      ] INFO  [+] block: Started...
+2018-04-25 13:04:54,682 [main      ] INFO      inside block
+2018-04-25 13:04:54,686 [main      ] INFO  [-] block
 ```
