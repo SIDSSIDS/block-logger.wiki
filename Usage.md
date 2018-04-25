@@ -188,3 +188,5 @@ try (LogBlock log = LogBlock.info(Main.class, "block")) {
 }
 ```
 Collapsed block won't be logged and we won't see anything in the logs.
+### Performance issues
+Do not use 
