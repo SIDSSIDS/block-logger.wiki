@@ -167,3 +167,23 @@ Output:
 2018-04-25 17:45:44,310 [main      ] INFO  [-] block (PT-0.01S)
 2018-04-25 17:45:44,310 [main      ] INFO  outside the block
 ```
+### Specific methods
+If encoder `CollapsibleBlockloggerPatternLayoutEncoder.class` is used, then you can use `skip()` method. If the block is collapsed (no message inside) and `skip()` is invoked, then nothing will be logged.  
+Example without `skip()`:
+```java
+try (LogBlock log = LogBlock.info(Main.class, "block")) {
+    // empty block
+}
+```
+Collapsed block: 
+```
+2018-04-25 18:50:15,448 [main      ] INFO  block (PT-0.006S)
+```
+Example with `skip()`:
+```java
+try (LogBlock log = LogBlock.info(Main.class, "block")) {
+    // empty block
+    log.skip(); // skip empty block
+}
+```
+Collapsed block won't be logged and we won't see anything in the logs.
