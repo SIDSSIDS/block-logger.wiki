@@ -21,7 +21,7 @@ Use one of the encoders in your logback configuration:
 * com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder
 * com.github.sidssids.blocklogger.encoder.CollapsibleBlockloggerPatternLayoutEncoder
 
-This is how you `logback.xml` file looks like, if you want to print output to console (for details see [logback manual](https://logback.qos.ch/manual/index.html)):
+This is how your `logback.xml` file looks like, if you want to print output to console (for details see [logback manual](https://logback.qos.ch/manual/index.html)):
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
