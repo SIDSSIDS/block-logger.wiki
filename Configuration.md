@@ -42,6 +42,7 @@ into one line without `[+]` or `[-]`
 2018-04-25 19:50:00,310 [main      ] INFO  block (PT-0.011S)
 ```
 This feature has some advantages and disadvantages.  
+
 Advantages:
 * empty blocks take only one line in the logs, this can save some disk space, especially if log files are huge.
 * skip() method can be invoked, and the empty block won't be logged at all.
