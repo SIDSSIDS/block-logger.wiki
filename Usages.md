@@ -1,11 +1,10 @@
 Table of Contents
 -----------------
-* [LogBlock description](#logblock-description)
-  * [General](#general)
-  * [Creation](#creation)
-  * [Methods](#methods)
-  * [Handling exceptions](#рandling-exceptions)
-## LogBlock description
+* [General](#general)
+* [Creation](#creation)
+* [Methods](#methods)
+* [Handling exceptions](#рandling-exceptions)
+* [Coupling with SL4J Logger](#coupling-with-sl4j-logger)
 ### General
 `LogBlock.class` is a core class of block-logger package. It's used to create a log block.
 ```
@@ -132,3 +131,7 @@ java.nio.file.NoSuchFileException: unknown_file
 	at com.github.sidssids.test.Main.getFileSize(Main.java:16)
 	at com.github.sidssids.test.Main.main(Main.java:26)
 ```
+### Coupling with SL4J Logger
+You can use standard SL4J Logger within a block, even from other threads, and log messages will be indented according to the block level.  
+When you start a thread within a block, the indention of the block is 'copied' to the thread, and all log messages, generated from the new thread, will be indented according to this value.
+Simple example: 
