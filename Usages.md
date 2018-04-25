@@ -133,5 +133,37 @@ java.nio.file.NoSuchFileException: unknown_file
 ```
 ### Coupling with SL4J Logger
 You can use standard SL4J Logger within a block, even from other threads, and log messages will be indented according to the block level.  
+Simple example:
+```java
+Logger logger = LoggerFactory.getLogger(Main.class);
+try (LogBlock log = LogBlock.info(Main.class, "block")) {
+    logger.info("inside the block");
+}
+logger.info("outside the block");
+```
+Output:
+```
+2018-04-25 17:33:25,954 [main      ] INFO  [+] block: Started...
+2018-04-25 17:33:25,961 [main      ] INFO      inside the block
+2018-04-25 17:33:25,963 [main      ] INFO  [-] block (PT-0.009S)
+2018-04-25 17:33:25,963 [main      ] INFO  outside the block
+```
 When you start a thread within a block, the indention of the block is 'copied' to the thread, and all log messages, generated from the new thread, will be indented according to this value.
-Simple example: 
+```java
+Logger logger = LoggerFactory.getLogger(Main.class);
+try (LogBlock log = LogBlock.info(Main.class, "block")) {
+    logger.info("inside the block");
+    Thread t = new Thread(() -> logger.info("inside thread"));
+    t.start();
+    t.join();
+}
+logger.info("outside the block");
+```
+Output:
+```
+2018-04-25 17:45:44,299 [main      ] INFO  [+] block: Started...
+2018-04-25 17:45:44,306 [main      ] INFO      inside the block
+2018-04-25 17:45:44,307 [Thread-0  ] INFO      inside thread
+2018-04-25 17:45:44,310 [main      ] INFO  [-] block (PT-0.01S)
+2018-04-25 17:45:44,310 [main      ] INFO  outside the block
+```
