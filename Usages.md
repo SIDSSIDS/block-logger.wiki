@@ -2,7 +2,7 @@ Table of Contents
 -----------------
 * [LogBlock description](#logblock-description)
   * [General](#general)
-  * [Creatition](#creatition)
+  * [Creation](#creation)
   * [Methods](#methods)
   * [Handling exceptions](#рandling-exceptions)
 ## LogBlock description
@@ -45,7 +45,7 @@ private boolean checkPassword(String password) {
     return "1234567890".equals(password);
 }
 ```
-### Creatition
+### Creation
 `LogBlock` is created via static methods (`trace`, `debug`, `info`, `warn`, `error`). You should specify a block title and some parameters (optional).
 ```java
 LogBlock log = LogBlock.info(Main.class, "authenticate", "id=%s, user_name=%s", id, username);
