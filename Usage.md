@@ -5,6 +5,7 @@ Table of Contents
 * [Methods](#methods)
 * [Handling exceptions](#рandling-exceptions)
 * [Coupling with SL4J Logger](#coupling-with-sl4j-logger)
+* [Specific methods](#specific-methods)
 ### General
 `LogBlock.class` is a core class of block-logger package. It's used to create a log block.
 ```
