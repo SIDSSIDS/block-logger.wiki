@@ -6,6 +6,7 @@ Table of Contents
 * [Handling exceptions](#рandling-exceptions)
 * [Coupling with SL4J Logger](#coupling-with-sl4j-logger)
 * [Specific methods](#specific-methods)
+* [Performance issues](#performance-issues)
 ### General
 `LogBlock.class` is a core class of block-logger package. It's used to create a log block.
 ```
@@ -189,4 +190,4 @@ try (LogBlock log = LogBlock.info(Main.class, "block")) {
 ```
 Collapsed block won't be logged and we won't see anything in the logs.
 ### Performance issues
-Do not use 
+Do not use many `LogBlock`'s in high-load methods. Unlike SL4J Logger, `LogBlock` instance is created per itch invocation.  Also `String.format` is used in the implementation, which is quite slow compared to `StringBuilder` for example. 
