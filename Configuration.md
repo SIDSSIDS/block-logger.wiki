@@ -70,7 +70,7 @@ If we use `BlockloggerPatternLayoutEncoder` encoder, we get the following output
 2018-04-25 20:21:35,854 [main      ] INFO  [-] block (PT-1.000S)
 2018-04-25 20:21:35,854 [main      ] INFO  after block
 ```
-Look's ok. The start block message timestamp is equal to the real start of the block, but if we switch to `CollapsibleBlockloggerPatternLayoutEncoder` encode, the output become:
+Look's ok. The start block message timestamp is equal to the real start of the block, but if we switch to `CollapsibleBlockloggerPatternLayoutEncoder` encoder, the output become:
 ```
 2018-04-25 20:19:58,160 [main      ] INFO  before block
 2018-04-25 20:19:59,160 [main      ] INFO  [+] block: Started...
