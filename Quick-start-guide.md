@@ -38,7 +38,7 @@ This is how you `logback.xml` file looks like, if you want to print output to co
 </configuration>
 ```
 ### Enjoy
-Now you can use `LogBlock` in you code in couple with standard 'org.slf4j.Logger':
+Now you can use `LogBlock` in you code in couple with standard `org.slf4j.Logger`:
 ```java
 public static void main(String[] args) {
     Logger logger = LoggerFactory.getLogger(Main.class);        // slf4 logger
