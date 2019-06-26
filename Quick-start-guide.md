@@ -2,7 +2,7 @@ To use Block-logger in your project you need to perform these simple steps
 * [Get the source code](#getting-source-code)
 * [Add a dependency](#adding-a-dependency)
 * [Choose an encoder](#choose-encoder)
-* [Spring](#spring)
+* [Spring Boot](#spring-boot)
 * [Enjoy](#enjoy)
 
 ### Getting source code
