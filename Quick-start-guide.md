@@ -2,6 +2,7 @@ To use Block-logger in your project you need to perform these simple steps
 * [Get the source code](#getting-source-code)
 * [Add a dependency](#adding-a-dependency)
 * [Choose an encoder](#choose-encoder)
+* [Spring](#spring)
 * [Enjoy](#enjoy)
 
 ### Getting source code
@@ -41,6 +42,32 @@ This is how your `logback.xml` file looks like, if you want to print output to c
     </root>
 </configuration>
 ```
+### Spring Boot
+If you're using [Spring Boot](https://spring.io/projects/spring-boot) and logback for logging (default for Spring Boot), then you can also use **LogBlock**s. Simply use your own `logback.xml` configuration file instead of the default Spring one
+
+The simplest way
+* create `logback.xml`: 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Include useful things from Spring Boot Logging -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <!-- Define console appender -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder">
+            <!-- This property is set up through Spring environment  -->
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+    </root>
+</configuration>
+```
+* add your `logback.xml` file to root of a classpath.
+
+For details about Spring Boot Logging configuration see this [how-to guide](https://docs.spring.io/spring-boot/docs/current/reference/html/howto-logging.html)
+
 ### Enjoy
 Now you can use `LogBlock` in you code in couple with standard `org.slf4j.Logger`:
 ```java
@@ -62,4 +89,4 @@ Will give you the output:
 2018-04-25 13:04:54,686 [main      ] INFO  [-] block
 ```
 
-To get more informaion, see [[Usage]]
+To get more information, see [[Usage]]
