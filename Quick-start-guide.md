@@ -1,24 +1,16 @@
 To use Block-logger in your project you need to perform these simple steps
-* [Get the source code](#getting-source-code)
 * [Add a dependency](#adding-a-dependency)
 * [Choose an encoder](#choose-encoder)
 * [Spring Boot](#spring-boot)
 * [Enjoy](#enjoy)
 
-### Getting source code
-Clone block-logger repository and install maven artifact to your local maven repository:
-```bash
-$ git clone https://github.com/SIDSSIDS/block-logger.git
-$ cd block-logger
-$ mvn clean install
-```
 ### Adding a dependency
 Add a dependency to you `pom.xml` file:
 ```xml
 <dependency>
     <groupId>com.github.sidssids</groupId>
     <artifactId>block-logger</artifactId>
-    <version>0.1</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 ### Choose encoder
