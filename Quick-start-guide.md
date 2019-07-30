@@ -76,7 +76,7 @@ Will give you the output:
 2018-04-25 13:04:54,631 [main      ] INFO  outside block
 2018-04-25 13:04:54,682 [main      ] INFO  [+] block
 2018-04-25 13:04:54,682 [main      ] INFO      inside block
-2018-04-25 13:04:54,686 [main      ] INFO  [-] block
+2018-04-25 13:04:54,686 [main      ] INFO  [-] block (PT0.004S)
 ```
 
 To get more information, see [[Usage]]
