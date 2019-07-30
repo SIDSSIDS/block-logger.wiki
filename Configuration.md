@@ -13,7 +13,7 @@ As described in [quick start guide](https://github.com/SIDSSIDS/block-logger/wik
 <encoder class="com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder" />
 ```
 ## Encoder settings
-Each encoder extends default [PatternLayoutEncoder](https://logback.qos.ch/manual/encoders.html#PatternLayoutEncoder), so you can use any its configuration.
+The encoder extends default [PatternLayoutEncoder](https://logback.qos.ch/manual/encoders.html#PatternLayoutEncoder), so you can use any its configuration.
 There are extra properties:
 * `profiling` - is a boolean value, used to enable\disable profiling information, attached to the closing block message.  
 <br>Default value: `true`
