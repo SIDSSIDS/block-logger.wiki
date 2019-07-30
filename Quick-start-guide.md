@@ -66,9 +66,9 @@ public static void main(String[] args) {
 
     logger.info("outside block");
 
-    try (LogBlock log = LogBlock.info(Main.class, "block")) {   // start block
-        logger.info("inside block");                            // use slf4 logger inside the block
-    }                                                           // LogBlock is autoclosable
+    try (LogBlock log = LogBlockFactory.info(Main.class, "block")) {   // start block
+        logger.info("inside block");                                   // use slf4 logger inside the block
+    }                                                                  // LogBlock is autoclosable
 }
 ```
 Will give you the output:
