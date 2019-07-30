@@ -1,6 +1,6 @@
 To use Block-logger in your project you need to perform these simple steps
 * [Add a dependency](#adding-a-dependency)
-* [Choose an encoder](#choose-encoder)
+* [Setup encoder](#setup-encoder)
 * [Spring Boot](#spring-boot)
 * [Enjoy](#enjoy)
 
@@ -10,20 +10,18 @@ Add a dependency to you `pom.xml` file:
 <dependency>
     <groupId>com.github.sidssids</groupId>
     <artifactId>block-logger</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 </dependency>
 ```
-### Choose encoder
-Use one of the encoders in your logback configuration:
-* com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder
-* com.github.sidssids.blocklogger.encoder.CollapsibleBlockloggerPatternLayoutEncoder
+### Setup encoder
+Use `com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder` encoder in your logback configuration.
 
 This is how your `logback.xml` file looks like, if you want to print output to console (for details see [logback manual](https://logback.qos.ch/manual/index.html)):
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder class="com.github.sidssids.blocklogger.encoder.CollapsibleBlockloggerPatternLayoutEncoder">
+        <encoder class="com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder">
             <pattern>%d [%-10thread] %-5level %msg%n</pattern>
         </encoder>
     </appender>
@@ -76,7 +74,7 @@ public static void main(String[] args) {
 Will give you the output:
 ```
 2018-04-25 13:04:54,631 [main      ] INFO  outside block
-2018-04-25 13:04:54,682 [main      ] INFO  [+] block: Started...
+2018-04-25 13:04:54,682 [main      ] INFO  [+] block
 2018-04-25 13:04:54,682 [main      ] INFO      inside block
 2018-04-25 13:04:54,686 [main      ] INFO  [-] block
 ```
