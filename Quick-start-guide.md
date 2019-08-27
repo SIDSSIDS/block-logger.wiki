@@ -33,7 +33,7 @@ This is how your `logback.xml` file looks like, if you want to print output to c
 </configuration>
 ```
 ### Spring Boot
-If you're using [Spring Boot](https://spring.io/projects/spring-boot) and logback for logging (default for Spring Boot), then you can also use **LogBlock**s. Simply use your own `logback.xml` configuration file instead of the default Spring one
+If you're using [Spring Boot](https://spring.io/projects/spring-boot) and logback for logging (default for Spring Boot), then you can also use **LogBlock**s. Simply use your own `logback.xml` (or `logback-spring.xml`) configuration file instead of the default Spring one
 
 The simplest way
 * create `logback.xml`: 
