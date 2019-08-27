@@ -2,7 +2,6 @@ Table of Contents
 -----------------
 * [Basic configuration](#basic-configuration)
 * [Encoder settings](#encoder-settings)
-* [Global settings](#global-settings)
 
 
 LogBlock is based on [logback](https://logback.qos.ch/) package.  
@@ -25,6 +24,10 @@ There are extra properties:
 <br>Default value: `true`
 * `appendStackTrace` - is a boolean value, used to enable\disable exception stack trace after the closing block message.
 <br>Default value: `true`
+* `indentEnabled` - is a boolean value, used to enable\disable indentation.
+<br>Default value: `true`
+* `tabString` - is a string value, used as indent
+<br>Default value: '`    `' (4 spaces)
 
 Configuration example:
 ```xml
@@ -39,33 +42,8 @@ Configuration example:
             <appendResult>true</appendResult>
             <appendExceptionInfo>false</appendExceptionInfo>
             <appendStackTrace>false</appendStackTrace>
-        </encoder>
-    </appender>
-
-    <root level="INFO">
-        <appender-ref ref="CONSOLE" />
-    </root>
-</configuration>
-```
-
-## Global settings
-There are two global settings:
-* `com.github.sidssids.blocklogger.indention.enabled` - is a boolean value, used to enable\disable indentation.
-<br>Default value: `true`
-* `com.github.sidssids.blocklogger.indention.tabString` - is a string value, used as indent
-<br>Default value: '`    `' (4 spaces)
-
-Usage example: 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<configuration>
-
-    <property scope="context" name="com.github.sidssids.blocklogger.indention.enabled" value="true"/>
-    <property scope="context" name="com.github.sidssids.blocklogger.indention.tabString" value="|---"/>
-
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder class="com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder">
-            <pattern>%d [%-10thread] %-5level %msg%n</pattern>
+            <indentEnabled>true</indentEnabled>
+            <tabString>|---</tabString>
         </encoder>
     </appender>
 
