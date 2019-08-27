@@ -62,6 +62,8 @@ Will give you the output:
 2018-04-25 13:04:54,686 [main      ] INFO  [-] block (PT0.004S)
 ```
 
+To get more information, see [[Usage]]
+
 ## 2. Spring Boot
 ### 2.1. Add dependency
 Add a dependencies to you `pom.xml` file:
