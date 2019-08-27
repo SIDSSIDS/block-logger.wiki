@@ -1,8 +1,8 @@
 To use Block-logger in your project you need to perform these simple steps
 * [Add a dependency](#adding-a-dependency)
 * [Setup encoder](#setup-encoder)
-* [Spring Boot](#spring-boot)
-* [Enjoy](#enjoy)
+  * [Spring Boot](#spring-boot)
+* [Usage](#usage)
 
 ### Adding a dependency
 Add a dependency to you `pom.xml` file:
@@ -58,7 +58,7 @@ The simplest way
 
 For details about Spring Boot Logging configuration see this [how-to guide](https://docs.spring.io/spring-boot/docs/current/reference/html/howto-logging.html)
 
-### Enjoy
+### Usage
 Now you can use `LogBlock` in you code in couple with standard `org.slf4j.Logger`:
 ```java
 public static void main(String[] args) {
