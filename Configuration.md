@@ -7,7 +7,7 @@ Table of Contents
 LogBlock is based on [logback](https://logback.qos.ch/) package.  
 We will use `logback.xml` for configuration. But you can use any other way of configuring, supported by logback (see [Logback configuration](https://logback.qos.ch/manual/configuration.html))  
 ## Basic configuration
-As described in [quick start guide](https://github.com/SIDSSIDS/block-logger/wiki/Quick-start-guide#setup-encoder), you should specify the encoder `com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder`:
+As described in [quick start guide](https://github.com/SIDSSIDS/block-logger/wiki/Quick-start-guide#12-setup-encoder), you should specify the encoder `com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder`:
 ```xml
 <encoder class="com.github.sidssids.blocklogger.encoder.BlockloggerPatternLayoutEncoder" />
 ```
