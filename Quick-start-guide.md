@@ -3,6 +3,7 @@ To use Block-logger in your project you need to perform these simple steps
 * [Setup encoder](#setup-encoder)
   * [Spring Boot](#spring-boot)
 * [Usage](#usage)
+  * [Spring Boot usage](#spring-boot-usage)
 
 ### Adding a dependency
 Add a dependency to you `pom.xml` file:
@@ -32,7 +33,7 @@ This is how your `logback.xml` file looks like, if you want to print output to c
     </root>
 </configuration>
 ```
-### Spring Boot
+#### Spring Boot
 If you're using [Spring Boot](https://spring.io/projects/spring-boot) and logback for logging (default for Spring Boot), then you can also use **LogBlock**s. Simply use your own `logback.xml` (or `logback-spring.xml`) configuration file instead of the default Spring one
 
 The simplest way
@@ -77,6 +78,29 @@ Will give you the output:
 2018-04-25 13:04:54,682 [main      ] INFO  [+] block
 2018-04-25 13:04:54,682 [main      ] INFO      inside block
 2018-04-25 13:04:54,686 [main      ] INFO  [-] block (PT0.004S)
+```
+#### Spring Boot usage
+Within Spring Boot environment you can use annotation `@BlockLoggable` on component methods like this:
+```java
+@RestController
+public class TestController {
+
+    @Autowired
+    Logger logger;
+
+    @BlockLoggable       // just one annotation
+    @GetMapping("/test")
+    public void test() {
+        logger.info("Hello, world");
+    }
+
+}
+```
+Will give you the output:
+```
+2018-04-25 13:04:54,682 [main      ] INFO  [+] test
+2018-04-25 13:04:54,682 [main      ] INFO      Hello, world
+2018-04-25 13:04:54,686 [main      ] INFO  [-] test (PT0.004S)
 ```
 
 To get more information, see [[Usage]]
