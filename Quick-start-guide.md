@@ -61,29 +61,6 @@ Will give you the output:
 2018-04-25 13:04:54,682 [main      ] INFO      inside block
 2018-04-25 13:04:54,686 [main      ] INFO  [-] block (PT0.004S)
 ```
-#### Spring Boot usage
-Within Spring Boot environment you can use annotation `@BlockLoggable` on component methods like this:
-```java
-@RestController
-public class TestController {
-
-    @Autowired
-    Logger logger;
-
-    @BlockLoggable       // just one annotation
-    @GetMapping("/test")
-    public void test() {
-        logger.info("Hello, world");
-    }
-
-}
-```
-Will give you the output:
-```
-2018-04-25 13:04:54,682 [main      ] INFO  [+] test
-2018-04-25 13:04:54,682 [main      ] INFO      Hello, world
-2018-04-25 13:04:54,686 [main      ] INFO  [-] test (PT0.004S)
-```
 
 ## 2. Spring Boot
 ### 2.1. Add dependency
