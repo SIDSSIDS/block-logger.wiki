@@ -17,7 +17,7 @@ Add a dependency to you `pom.xml` file:
 <dependency>
     <groupId>com.github.sidssids</groupId>
     <artifactId>block-logger</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.1</version>
 </dependency>
 ```
 
